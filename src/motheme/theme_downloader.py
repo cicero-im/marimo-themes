@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 import requests
 
 from .util import get_themes_dir
+from security import safe_requests
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -29,7 +30,7 @@ def _download_theme(
         f"{api_base_url}/contents/themes/{theme_name}/{theme_name}.css"
     )
 
-    css_response = requests.get(css_file_url, timeout=10)
+    css_response = safe_requests.get(css_file_url, timeout=10)
     css_response.raise_for_status()
 
     css_content = base64.b64decode(css_response.json()["content"]).decode(
@@ -61,7 +62,7 @@ def download_themes(
     themes_api_url = f"{api_base_url}/contents/themes"
 
     try:
-        response = requests.get(themes_api_url, timeout=10)
+        response = safe_requests.get(themes_api_url, timeout=10)
         response.raise_for_status()
         theme_folders = response.json()
 
